@@ -15,8 +15,6 @@ const WEDDING = {
   displayDate: "MAY 18, 2027",
 
   story: {
-    text: "
-  story: {
     text: `OUR LOVE STORY
 
 Mel & Jacky
@@ -74,9 +72,6 @@ From classmates to soulmates, from a simple “Psst, Sir?” to a lifetime of �
 Our greatest lesson was never found in a textbook. It was found in choosing each other, every single day.`,
     image: "assets/couple-story.jpg"
   },
-",
-    image: "assets/couple-story.jpg"
-  },
 
   ceremony: {
     name: "Church name to be announced",
@@ -103,10 +98,10 @@ Our greatest lesson was never found in a textbook. It was found in choosing each
   },
 
   gallery: [
-    "assets/gallery-1.jpg",
-    "assets/gallery-2.jpg",
-    "assets/gallery-3.jpg"
-  ],
+  "assets/gallery-1.jpg",
+  "assets/gallery-2.jpg",
+  "assets/gallery-3.jpg"
+],
 
   youtubeUrl: "",
 
