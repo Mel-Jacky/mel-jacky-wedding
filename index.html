@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#829db8">
+  <meta name="description" content="Join Jacky and Mel as they celebrate their wedding.">
+  <title>Jacky &amp; Mel | Wedding Celebration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">A CELEBRATION OF LOVE · MAY 18, 2027</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Jacky and Mel home">J <span>&amp;</span> M</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="#story">OUR STORY</a>
+      <a href="#details">THE DETAILS</a>
+      <a href="#entourage">ENTOURAGE</a>
+      <a href="#gallery">GALLERY</a>
+      <a href="#rsvp" class="nav-rsvp">RSVP</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">TOGETHER WITH THEIR FAMILIES</p>
+        <h1><span id="heroNameOne">Jacky</span> <i>&amp;</i> <span id="heroNameTwo">Mel</span></h1>
+        <p class="hero-subtitle">INVITE YOU TO CELEBRATE THEIR WEDDING</p>
+        <div class="hero-rule"></div>
+        <p class="hero-date" id="heroDate">MAY 18, 2027</p>
+        <a class="outline-button" href="#details">EXPLORE THE INVITATION</a>
+      </div>
+      <div class="hero-bottom">TWO HEARTS. ONE PROMISE. A LIFETIME OF LOVE.</div>
+    </section>
+
+    <section class="countdown-section">
+      <p class="eyebrow">THE COUNTDOWN BEGINS</p>
+      <h2>Until we say “I do”</h2>
+      <div class="countdown" aria-live="polite">
+        <div><strong id="days">—</strong><span>DAYS</span></div>
+        <div><strong id="hours">—</strong><span>HOURS</span></div>
+        <div><strong id="minutes">—</strong><span>MINUTES</span></div>
+        <div><strong id="seconds">—</strong><span>SECONDS</span></div>
+      </div>
+    </section>
+
+    <section class="section story-section" id="story">
+      <div class="section-kicker">A LITTLE ABOUT US</div>
+      <h2>Our Love Story</h2>
+      <div class="story-layout">
+        <div class="story-photo photo-frame"><img id="storyImage" src="assets/couple-story.jpg" alt="Jacky and Mel together"></div>
+        <div class="story-copy">
+          <p class="script-heading">It was always you.</p>
+          <p id="storyText">Every love story is beautiful, but ours is our favorite. Through ordinary days, unexpected moments, laughter, and lessons, we found in each other a partner and a home. Now, with grateful hearts, we are beginning our next chapter.</p>
+          <p class="signature">With love, Jacky &amp; Mel</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section details-section" id="details">
+      <div class="section-kicker">PLEASE JOIN US</div>
+      <h2>The Wedding Details</h2>
+      <p class="section-intro">We would be honored to celebrate this special day with you.</p>
+      <div class="detail-grid">
+        <article class="detail-card">
+          <div class="detail-icon">✧</div><h3>THE CEREMONY</h3>
+          <p class="detail-name" id="churchName">Church name to be announced</p>
+          <p id="churchAddress">Church address will be added here</p>
+          <p class="detail-time" id="ceremonyTime">Ceremony time to be announced</p>
+          <a id="churchMap" class="text-link" href="#" target="_blank" rel="noopener">VIEW MAP ↗</a>
+        </article>
+        <article class="detail-card">
+          <div class="detail-icon">♡</div><h3>THE RECEPTION</h3>
+          <p class="detail-name" id="receptionName">Reception venue to be announced</p>
+          <p id="receptionAddress">Reception address will be added here</p>
+          <p class="detail-time" id="receptionTime">Reception time to be announced</p>
+          <a id="receptionMap" class="text-link" href="#" target="_blank" rel="noopener">VIEW MAP ↗</a>
+        </article>
+        <article class="detail-card">
+          <div class="detail-icon">✧</div><h3>DRESS CODE</h3>
+          <p class="detail-name" id="dressCodeTitle">Formal / Semi-formal</p>
+          <p id="dressCodeText">Please wear your preferred formal attire. Wedding motif: Ash Blue.</p>
+          <div class="swatches"><span></span><span></span><span></span><span></span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section entourage-section" id="entourage">
+      <div class="section-kicker">THE PEOPLE WE LOVE</div>
+      <h2>Our Entourage</h2>
+      <p class="section-intro">With the love and support of our family and friends.</p>
+      <div id="entourageGroups" class="entourage-groups"></div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="section-kicker">MOMENTS WE CHERISH</div>
+      <h2>Our Gallery</h2>
+      <p class="section-intro">A few memories from our journey together.</p>
+      <div id="galleryGrid" class="gallery-grid">
+        <div class="gallery-placeholder">Add your photographs in the assets folder and list them in config.js.</div>
+      </div>
+    </section>
+
+    <section class="video-section section">
+      <div class="section-kicker">A MOMENT TO REMEMBER</div>
+      <h2>Our Video</h2>
+      <p class="section-intro">A little glimpse of our story.</p>
+      <div class="video-frame" id="videoContainer"><p>Add a YouTube video link in config.js to show your video here.</p></div>
+    </section>
+
+    <section class="music-section">
+      <div>
+        <p class="eyebrow">A SOUNDTRACK FOR OUR DAY</p>
+        <h2>Play our song</h2>
+        <p>Tap below to listen while you explore our invitation.</p>
+      </div>
+      <button class="music-button" id="musicToggle" type="button">♫ <span>PLAY MUSIC</span></button>
+      <audio id="weddingAudio" loop></audio>
+      <p class="music-note">Music starts only when you press play. Your browser may block automatic playback.</p>
+    </section>
+
+    <section class="section gifts-section" id="gifts">
+      <div class="section-kicker">YOUR PRESENCE IS OUR GREATEST GIFT</div>
+      <h2>Gift Preferences</h2>
+      <p class="section-intro" id="giftMessage">Your presence and prayers are more than enough. Should you wish to give, a monetary gift will be gratefully appreciated.</p>
+      <div class="gift-note" id="giftDetails">Gift details or preferred options can be added here.</div>
+    </section>
+
+    <section class="rsvp-section section" id="rsvp">
+      <div class="section-kicker">KINDLY RESPOND</div>
+      <h2>Will you join us?</h2>
+      <p class="section-intro">Please enter the invitation code provided with your invitation.</p>
+      <form id="rsvpForm" class="rsvp-form">
+        <label for="inviteCode">Invitation code</label>
+        <input id="inviteCode" name="code" type="text" placeholder="e.g. JM001" required autocomplete="off">
+        <label for="guestName">Name on invitation</label>
+        <input id="guestName" name="guestName" type="text" placeholder="Your full name" required>
+        <label for="attendance">Will you be attending?</label>
+        <select id="attendance" name="attending" required>
+          <option value="">Please select</option>
+          <option value="yes">Joyfully accepts</option>
+          <option value="no">Regretfully declines</option>
+        </select>
+        <div id="guestCountWrap" class="hidden">
+          <label for="guestCount">Total number attending (including you)</label>
+          <select id="guestCount" name="guestCount"><option value="">Select number</option></select>
+          <p class="form-hint" id="guestLimitHint"></p>
+          <label for="companions">Names of additional guests (if any)</label>
+          <textarea id="companions" name="companions" rows="3" placeholder="Enter each additional guest's full name"></textarea>
+        </div>
+        <label for="phone">Contact number (optional)</label>
+        <input id="phone" name="phone" type="tel" placeholder="09XX XXX XXXX">
+        <button class="solid-button" type="submit" id="rsvpSubmit">SUBMIT RSVP</button>
+        <p id="rsvpMessage" class="form-message" role="status"></p>
+        <p class="privacy-note">Your response will be used only for wedding attendance coordination.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-monogram">J <span>&amp;</span> M</div>
+    <p>WITH LOVE AND GRATITUDE</p>
+    <h2>Jacky &amp; Mel</h2>
+    <p id="footerDate">MAY 18, 2027</p>
+    <small>MADE WITH LOVE · 2027</small>
+  </footer>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
