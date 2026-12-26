@@ -7,7 +7,7 @@
   setText("heroNameTwo", WEDDING.couple.firstNameTwo);
   setText("heroDate", WEDDING.displayDate);
   setText("footerDate", WEDDING.displayDate);
-  setText("storyText", WEDDING.story.text);
+  renderStory("storyText", WEDDING.story.text);
   $("storyImage").src = WEDDING.story.image;
   setText("churchName", WEDDING.ceremony.name);
   setText("churchAddress", WEDDING.ceremony.address);
@@ -158,3 +158,35 @@
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
   function escapeAttr(s) { return escapeHtml(s); }
 })();
+
+function renderStory(elementId, storyText) {
+  const container = document.getElementById(elementId);
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  const paragraphs = storyText.trim().split(/\n\s*\n/);
+
+  paragraphs.forEach(paragraph => {
+    const p = document.createElement("p");
+
+    const parts = paragraph.split(/(\*\*.*?\*\*|\*.*?\*)/g);
+
+    parts.forEach(part => {
+      if (part.startsWith("**") && part.endsWith("**")) {
+        const strong = document.createElement("strong");
+        strong.textContent = part.slice(2, -2);
+        p.appendChild(strong);
+      } else if (part.startsWith("*") && part.endsWith("*")) {
+        const em = document.createElement("em");
+        em.textContent = part.slice(1, -1);
+        p.appendChild(em);
+      } else {
+        p.appendChild(document.createTextNode(part));
+      }
+    });
+
+    container.appendChild(p);
+  });
+}
