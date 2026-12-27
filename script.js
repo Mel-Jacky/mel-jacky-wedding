@@ -44,30 +44,65 @@
   document.querySelectorAll("#mainNav a").forEach(a => a.addEventListener("click", () => $("mainNav").classList.remove("open")));
 
  
-// Entourage
-const groups = $("entourageGroups");
 
-if (groups && WEDDING.entourage) {
-  groups.innerHTML = WEDDING.entourage.map(group => `
-    <div class="entourage-group">
-      <h3>${escapeHtml(group.title)}</h3>
-      ${group.names.map(name => `
-        <p style="
-          font-weight: 700;
-          text-transform: uppercase;
-          line-height: 1.6;
-          margin: 0 0 1.2em 0;
-        ">
-          ${name.split("\n").map(line => escapeHtml(line)).join("<br>")}
-        </p>
-      `).join("")}
-    </div>
-  `).join("");
+  // Entourage
+  const groups = $("entourageGroups");
 
-  console.log("Entourage loaded:", WEDDING.entourage.length, "groups");
-} else {
-  console.error("Entourage container or data is missing.");
-}
+  if (groups && WEDDING.entourage) {
+    const roleGroups = [
+      "MAID OF HONOR & BEST MAN",
+      "SECONDARY SPONSORS",
+      "RING, COIN & BIBLE BEARERS"
+    ];
+
+    groups.innerHTML = WEDDING.entourage.map(group => `
+      <div class="entourage-group">
+        <h3>${escapeHtml(group.title)}</h3>
+
+        ${group.names.map(name => {
+          const lines = name.split("\n");
+          const hasRoleLabel = roleGroups.includes(group.title);
+          const isFlowerGirl = group.title === "FLOWER GIRLS";
+
+          const roleLabel = hasRoleLabel ? lines.shift() : "";
+          const names = lines.length ? lines : [name];
+
+          return `
+            <p style="
+              font-weight: 700;
+              text-transform: uppercase;
+              line-height: 1.5;
+              margin: 0 0 ${isFlowerGirl ? "0.25em" : "1.2em"} 0;
+            ">
+              ${hasRoleLabel ? `
+                <span style="
+                  display: block;
+                  color: #7894AA;
+                  font-size: 0.78em;
+                  font-weight: 700;
+                  letter-spacing: 1.5px;
+                  margin-bottom: 4px;
+                ">${escapeHtml(roleLabel)}</span>
+              ` : ""}
+
+              <strong style="
+                display: block;
+                color: #333333;
+                font-weight: 700;
+              ">
+                ${names.map(line => escapeHtml(line)).join("<br>")}
+              </strong>
+            </p>
+          `;
+        }).join("")}
+      </div>
+    `).join("");
+
+    console.log("Entourage loaded:", WEDDING.entourage.length, "groups");
+  } else {
+    console.error("Entourage container or data is missing.");
+  }
+
 
 
   // Gallery
