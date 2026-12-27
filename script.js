@@ -117,19 +117,122 @@
     if (id) $("videoContainer").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="Jacky and Mel wedding video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
   }
 
-  // Music
-  const audio = $("weddingAudio");
-  const musicButton = $("musicToggle");
-  if (WEDDING.musicFile) audio.src = WEDDING.musicFile;
-  else musicButton.disabled = true;
+ // YouTube embed
+if (WEDDING.youtubeUrl) {
+  const id = getYouTubeId(WEDDING.youtubeUrl);
+
+  if (id) {
+    $("videoContainer").innerHTML = `
+      <iframe
+        id="weddingYouTubePlayer"
+        src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?enablejsapi=1&playsinline=1&origin=${encodeURIComponent(window.location.origin)}"
+        title="Mel and Jacky wedding video"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
+    `;
+
+    // Load YouTube Player API
+    window.onYouTubeIframeAPIReady = initializeWeddingYouTubePlayer;
+
+    const youtubeScript = document.createElement("script");
+    youtubeScript.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(youtubeScript);
+  }
+}
+
+// Music
+const audio = $("weddingAudio");
+const musicButton = $("musicToggle");
+
+let videoIsPlaying = false;
+let resumeMusicAfterVideo = false;
+let userPausedMusic = false;
+
+function updateMusicButton(label) {
+  const buttonLabel = musicButton?.querySelector("span");
+  if (buttonLabel) buttonLabel.textContent = label;
+}
+
+async function playBackgroundMusic() {
+  if (!audio || !audio.src || videoIsPlaying) return;
+
+  try {
+    await audio.play();
+    updateMusicButton("PAUSE MUSIC");
+  } catch {
+    updateMusicButton("TAP TO PLAY");
+  }
+}
+
+if (audio && musicButton) {
+  if (WEDDING.musicFile) {
+    audio.src = WEDDING.musicFile;
+    audio.loop = true;
+
+    // Attempt automatic playback
+    playBackgroundMusic();
+  } else {
+    musicButton.disabled = true;
+  }
+
   musicButton.addEventListener("click", async () => {
     if (!audio.src) return;
-    try {
-      if (audio.paused) { await audio.play(); musicButton.querySelector("span").textContent = "PAUSE MUSIC"; }
-      else { audio.pause(); musicButton.querySelector("span").textContent = "PLAY MUSIC"; }
-    } catch { musicButton.querySelector("span").textContent = "TAP TO PLAY"; }
-  });
 
+    if (audio.paused) {
+      userPausedMusic = false;
+
+      if (!videoIsPlaying) {
+        await playBackgroundMusic();
+      }
+    } else {
+      userPausedMusic = true;
+      audio.pause();
+      updateMusicButton("PLAY MUSIC");
+    }
+  });
+}
+
+// Detect when the wedding video plays or stops
+function initializeWeddingYouTubePlayer() {
+  const videoFrame = $("weddingYouTubePlayer");
+
+  if (!videoFrame || !window.YT || !window.YT.Player) return;
+
+  new YT.Player(videoFrame, {
+    events: {
+      onStateChange: function(event) {
+
+        // Video started
+        if (event.data === YT.PlayerState.PLAYING) {
+          videoIsPlaying = true;
+          resumeMusicAfterVideo = !audio.paused;
+
+          if (!audio.paused) {
+            audio.pause();
+            updateMusicButton("PLAY MUSIC");
+          }
+        }
+
+        // Video paused or finished
+        if (
+          event.data === YT.PlayerState.PAUSED ||
+          event.data === YT.PlayerState.ENDED
+        ) {
+          videoIsPlaying = false;
+
+          if (resumeMusicAfterVideo && !userPausedMusic) {
+            resumeMusicAfterVideo = false;
+            playBackgroundMusic();
+          } else {
+            resumeMusicAfterVideo = false;
+          }
+        }
+      }
+    }
+  });
+}
   // RSVP: guest count is populated only after the invitation code is validated by backend.
   let maxGuestsForCode = 0;
   const attendance = $("attendance");
