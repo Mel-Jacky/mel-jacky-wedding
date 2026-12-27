@@ -90,49 +90,50 @@ reception: {
   rsvpEndpoint: "",
 
   
+
 entourage: [
   {
     title: "PRINCIPAL SPONSORS",
-   names: [
-  "Noel L. Agnote &\nMarcia Corazon P. Rico",
-  "John Mark L. Del Ayre &\nRose Ann M. Navarro",
-  "Edgardo M. Navia &\nWilma M. Navia",
-  "Alden Amata &\nMaricel L. Llamazares",
-  "Edgardo Maghinang Sr. &\nBerna Vernardez",
-  "Rolando Lor &\nCarolee Labra",
-  "Esfidito S. Tumbado &\nMary Joy Roaring"
-]
+    names: [
+      "Noel L. Agnote &\nMarcia Corazon P. Rico",
+      "John Mark L. Del Ayre &\nRose Ann M. Navarro",
+      "Edgardo M. Navia &\nWilma M. Navia",
+      "Alden Amata &\nMaricel L. Llamazares",
+      "Edgardo Maghinang Sr. &\nBerna Vernardez",
+      "Rolando Lor &\nCarolee Labra",
+      "Esfidito S. Tumbado &\nMary Joy Roaring"
+    ]
   },
   {
     title: "MAID OF HONOR & BEST MAN",
-   names: [
-  "Maid of Honor\nRovelyn B. Siaron",
-  "Best Man\nJomar B. Mantes"
-]
+    names: [
+      "Maid of Honor\nRovelyn B. Siaron",
+      "Best Man\nJomar B. Mantes"
+    ]
   },
   {
     title: "SECONDARY SPONSORS",
     names: [
-      "Candle Sponsors: Rico M. Lolo & Mary Joy S. Peña",
-      "Veil Sponsors: Jeffrey L. Mallete & Christine A. Notario",
-      "Cord Sponsors: Marvin L. Lolo & Rose B. Sandrino",
-      "Ribbon Sponsors: Justine L. Mantes & Mylene B. Sasota"
+      "Candle Sponsors\nRico M. Lolo &\nMary Joy S. Peña",
+      "Veil Sponsors\nJeffrey L. Mallete &\nChristine A. Notario",
+      "Cord Sponsors\nMarvin L. Lolo &\nRose B. Sandrino",
+      "Ribbon Sponsors\nJustine L. Mantes &\nMylene B. Sasota"
     ]
   },
   {
     title: "GROOMSMEN & BRIDESMAIDS",
     names: [
-  "Fernando Sevilla &\nSophia M. Chavez",
-  "Jake M. Ferrer &\nAyesha Sevilla",
-  "Reggie M. Campos &\nAngel Lyka G. Mortera"
-]
+      "Fernando Sevilla &\nSophia M. Chavez",
+      "Jake M. Ferrer &\nAyesha Sevilla",
+      "Reggie M. Campos &\nAngel Lyka G. Mortera"
+    ]
   },
   {
     title: "RING, COIN & BIBLE BEARERS",
     names: [
-      "Ring Bearer: Angelica L. Lolo",
-      "Coin Bearer: Aaron Sevilla",
-      "Bible Bearers: Andrew and Andrei Lolo"
+      "Ring Bearer\nAngelica L. Lolo",
+      "Coin Bearer\nAaron Sevilla",
+      "Bible Bearers\nAndrew and Andrei Lolo"
     ]
   },
   {
@@ -147,4 +148,4 @@ entourage: [
     ]
   }
 ],
-};
+
