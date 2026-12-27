@@ -43,20 +43,32 @@
   });
   document.querySelectorAll("#mainNav a").forEach(a => a.addEventListener("click", () => $("mainNav").classList.remove("open")));
 
-  // Entourage
+ 
+// Entourage
 const groups = $("entourageGroups");
 
 if (groups && WEDDING.entourage) {
   groups.innerHTML = WEDDING.entourage.map(group => `
     <div class="entourage-group">
       <h3>${escapeHtml(group.title)}</h3>
-      ${group.names.map(name => `<p>${name.split("\n").map(line => escapeHtml(line)).join("<br>")}</p>`).join("")}
+      ${group.names.map(name => `
+        <p style="
+          font-weight: 700;
+          text-transform: uppercase;
+          line-height: 1.6;
+          margin: 0 0 1.2em 0;
+        ">
+          ${name.split("\n").map(line => escapeHtml(line)).join("<br>")}
+        </p>
+      `).join("")}
     </div>
   `).join("");
+
   console.log("Entourage loaded:", WEDDING.entourage.length, "groups");
 } else {
   console.error("Entourage container or data is missing.");
 }
+
 
   // Gallery
   const gallery = $("galleryGrid");
