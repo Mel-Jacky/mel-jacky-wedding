@@ -89,26 +89,62 @@ reception: {
 
   rsvpEndpoint: "",
 
-  entourage: [
-    {
-      title: "PRINCIPAL SPONSORS",
-      names: ["Names to be added"]
-    },
-    {
-      title: "MAID OF HONOR & BEST MAN",
-      names: ["Maid of Honor name", "Best Man name"]
-    },
-    {
-      title: "BRIDESMAIDS & GROOMSMEN",
-      names: ["Add your four pairs here"]
-    },
-    {
-      title: "FLOWER GIRLS & RING BEARER",
-      names: ["Names to be added"]
-    },
-    {
-      title: "OTHER BEARERS",
-      names: ["Names to be added"]
-    }
-  ]
-};
+  
+entourage: [
+  {
+    title: "PRINCIPAL SPONSORS",
+    names: [
+      "Noel L. Agnote & Marcia Corazon P. Rico",
+      "John Mark L. Del Ayre & Rose Ann M. Navarro",
+      "Edgardo M. Navia & Wilma M. Navia",
+      "Alden Amata & Maricel L. Llamazares",
+      "Edgardo Maghinang Sr. & Berna Vernardez",
+      "Rolando Lor & Carolee Labra",
+      "Esfidito S. Tumbado & Mary Joy Roaring"
+    ]
+  },
+  {
+    title: "MAID OF HONOR & BEST MAN",
+    names: [
+      "Maid of Honor: Rovelyn B. Siaron",
+      "Best Man: Jomar B. Mantes"
+    ]
+  },
+  {
+    title: "SECONDARY SPONSORS",
+    names: [
+      "Candle Sponsors: Rico M. Lolo & Mary Joy S. Peña",
+      "Veil Sponsors: Jeffrey L. Mallete & Christine A. Notario",
+      "Cord Sponsors: Marvin L. Lolo & Rose B. Sandrino",
+      "Ribbon Sponsors: Justine L. Mantes & Mylene B. Sasota"
+    ]
+  },
+  {
+    title: "GROOMSMEN & BRIDESMAIDS",
+    names: [
+      "Fernando Sevilla & Sophia M. Chavez",
+      "Jake M. Ferrer & Ayesha Sevilla",
+      "Reggie M. Campos & Angel Lyka G. Mortera"
+    ]
+  },
+  {
+    title: "RING, COIN & BIBLE BEARERS",
+    names: [
+      "Ring Bearer: Angelica L. Lolo",
+      "Coin Bearer: Aaron Sevilla",
+      "Bible Bearers: Andrew and Andrei Lolo"
+    ]
+  },
+  {
+    title: "FLOWER GIRLS",
+    names: [
+      "Alora Faith B. Bobis",
+      "Pia Ampere M. Bañares",
+      "Shine Angel Lolo",
+      "Thalia P. Cleofe",
+      "Saman S. Shahid",
+      "Princess Athena S. Abila"
+    ]
+  }
+]
+
