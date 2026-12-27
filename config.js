@@ -146,5 +146,5 @@ entourage: [
       "Princess Athena S. Abila"
     ]
   }
-]
-
+],
+};
