@@ -53,19 +53,19 @@ And just like the song that started it all, we look forward to growing old toget
   image: "assets/couple-story.jpg"
 },
 
-  ceremony: {
-    name: "Church name to be announced",
-    address: "Church address will be added here",
-    time: "Ceremony time to be announced",
-    mapUrl: ""
-  },
+ ceremony: {
+  name: "St. James, The Greater Parish Church",
+  address: "Zone III (Poblacion), Libon, Albay",
+  time: "8:30 AM",
+  mapUrl: "https://maps.app.goo.gl/LYwsHMkPh5QYyf558"
+},
 
-  reception: {
-    name: "Reception venue to be announced",
-    address: "Reception address will be added here",
-    time: "Reception time to be announced",
-    mapUrl: ""
-  },
+reception: {
+  name: "Chubbz Foodhouse",
+  address: "Zone 2, Betts Street, Libon, Albay",
+  time: "10:00 AM",
+  mapUrl: ""
+},
 
   dressCode: {
     title: "Formal / Semi-formal",
