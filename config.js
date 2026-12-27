@@ -85,7 +85,7 @@ reception: {
 
   youtubeUrl: "",
 
-  musicFile: "",
+ musicFile: "assets/grow-old-with-you.mp3",
 
   rsvpEndpoint: "",
 
