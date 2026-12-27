@@ -93,22 +93,22 @@ reception: {
 entourage: [
   {
     title: "PRINCIPAL SPONSORS",
-    names: [
-      "Noel L. Agnote & Marcia Corazon P. Rico",
-      "John Mark L. Del Ayre & Rose Ann M. Navarro",
-      "Edgardo M. Navia & Wilma M. Navia",
-      "Alden Amata & Maricel L. Llamazares",
-      "Edgardo Maghinang Sr. & Berna Vernardez",
-      "Rolando Lor & Carolee Labra",
-      "Esfidito S. Tumbado & Mary Joy Roaring"
-    ]
+   names: [
+  "Noel L. Agnote &\nMarcia Corazon P. Rico",
+  "John Mark L. Del Ayre &\nRose Ann M. Navarro",
+  "Edgardo M. Navia &\nWilma M. Navia",
+  "Alden Amata &\nMaricel L. Llamazares",
+  "Edgardo Maghinang Sr. &\nBerna Vernardez",
+  "Rolando Lor &\nCarolee Labra",
+  "Esfidito S. Tumbado &\nMary Joy Roaring"
+]
   },
   {
     title: "MAID OF HONOR & BEST MAN",
-    names: [
-      "Maid of Honor: Rovelyn B. Siaron",
-      "Best Man: Jomar B. Mantes"
-    ]
+   names: [
+  "Maid of Honor\nRovelyn B. Siaron",
+  "Best Man\nJomar B. Mantes"
+]
   },
   {
     title: "SECONDARY SPONSORS",
@@ -122,10 +122,10 @@ entourage: [
   {
     title: "GROOMSMEN & BRIDESMAIDS",
     names: [
-      "Fernando Sevilla & Sophia M. Chavez",
-      "Jake M. Ferrer & Ayesha Sevilla",
-      "Reggie M. Campos & Angel Lyka G. Mortera"
-    ]
+  "Fernando Sevilla &\nSophia M. Chavez",
+  "Jake M. Ferrer &\nAyesha Sevilla",
+  "Reggie M. Campos &\nAngel Lyka G. Mortera"
+]
   },
   {
     title: "RING, COIN & BIBLE BEARERS",
