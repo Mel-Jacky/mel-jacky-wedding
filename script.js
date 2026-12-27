@@ -44,12 +44,19 @@
   document.querySelectorAll("#mainNav a").forEach(a => a.addEventListener("click", () => $("mainNav").classList.remove("open")));
 
   // Entourage
-  const groups = $("entourageGroups");
+const groups = $("entourageGroups");
+
+if (groups && WEDDING.entourage) {
   groups.innerHTML = WEDDING.entourage.map(group => `
     <div class="entourage-group">
       <h3>${escapeHtml(group.title)}</h3>
       ${group.names.map(name => `<p>${escapeHtml(name)}</p>`).join("")}
-    </div>`).join("");
+    </div>
+  `).join("");
+  console.log("Entourage loaded:", WEDDING.entourage.length, "groups");
+} else {
+  console.error("Entourage container or data is missing.");
+}
 
   // Gallery
   const gallery = $("galleryGrid");
