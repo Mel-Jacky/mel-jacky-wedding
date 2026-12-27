@@ -50,7 +50,7 @@ if (groups && WEDDING.entourage) {
   groups.innerHTML = WEDDING.entourage.map(group => `
     <div class="entourage-group">
       <h3>${escapeHtml(group.title)}</h3>
-      ${group.names.map(name => `<p>${escapeHtml(name)}</p>`).join("")}
+      ${group.names.map(name => `<p>${name.split("\n").map(line => escapeHtml(line)).join("<br>")}</p>`).join("")}
     </div>
   `).join("");
   console.log("Entourage loaded:", WEDDING.entourage.length, "groups");
