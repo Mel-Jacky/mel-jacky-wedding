@@ -149,7 +149,7 @@ And just like the song that started it all, we look forward to growing old toget
       title: "RING, COIN & BIBLE BEARERS",
       names: [
         "Ring Bearer\nAngelica L. Lolo",
-        "Coin Bearer\nAaron Sevilla",
+        "Coin Bearer\nEhron Sevilla",
         "Bible Bearers\nAndrew and Andrei Lolo"
       ]
     },
