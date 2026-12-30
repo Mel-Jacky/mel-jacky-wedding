@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#829db8">
-  <meta name="description" content="Join Jacky and Mel as they celebrate their wedding.">
-  <title>Jacky &amp; Mel | Wedding Celebration</title>
+  <meta name="description" content="Join Mel and Jacky as they celebrate their wedding.">
+  <title>Mel &amp; Jacky | Wedding Celebration</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 <body>
   <div class="announcement">A CELEBRATION OF LOVE · MAY 18, 2027</div>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Jacky and Mel home">J <span>&amp;</span> M</a>
+    <a class="brand" href="#home" aria-label="Mel and Jacky home">J <span>&amp;</span> M</a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
     <nav id="mainNav" aria-label="Main navigation">
       <a href="#story">OUR STORY</a>
@@ -30,7 +30,7 @@
       <div class="hero-shade"></div>
       <div class="hero-content">
         <p class="eyebrow">TOGETHER WITH THEIR FAMILIES</p>
-        <h1><span id="heroNameOne">Jacky</span> <i>&amp;</i> <span id="heroNameTwo">Mel</span></h1>
+        <h1><span id="heroNameOne">Mel</span> <i>&amp;</i> <span id="heroNameTwo">Jacky</span></h1>
         <p class="hero-subtitle">INVITE YOU TO CELEBRATE THEIR WEDDING</p>
         <div class="hero-rule"></div>
         <p class="hero-date" id="heroDate">MAY 18, 2027</p>
@@ -54,13 +54,13 @@
       <div class="section-kicker">A LITTLE ABOUT US</div>
       <h2>Our Love Story</h2>
       <div class="story-layout">
-        <div class="story-photo photo-frame"><img id="storyImage" src="assets/couple-story.jpg" alt="Jacky and Mel together"></div>
+        <div class="story-photo photo-frame"><img id="storyImage" src="assets/couple-story.jpg" alt="Mel and Jacky together"></div>
         <div class="story-copy">
         
           <div id="storyText">
   <p>Every love story is beautiful, but ours is our favorite. Through ordinary days, unexpected moments, laughter, and lessons, we found in each other a partner and a home. Now, with grateful hearts, we are beginning our next chapter.</p>
 </div>
-          <p class="signature">With love, Jacky &amp; Mel</p>
+          <p class="signature">With love, Mel &amp; Jacky</p>
         </div>
       </div>
     </section>
@@ -85,7 +85,7 @@
 <article class="detail-card">
   <img
     src="assets/reception-venue.jpg"
-    alt="Chubbz Foodhouse"
+    alt="Libon Macapagal Gymnasium"
     style="display:block; width:100%; height:180px; object-fit:cover; border-radius:12px; margin-bottom:16px;"
   >
   <div class="detail-icon">♡</div>
@@ -112,9 +112,9 @@
     </section>
 
     <section class="section gallery-section" id="gallery">
-      <div class="section-kicker">MOMENTS WE CHERISH</div>
-      <h2>Our Gallery</h2>
-      <p class="section-intro">A few memories from our journey together.</p>
+      <div class="section-kicker">A GLIMPSE TO FOREVER</div>
+      <h2>Moments before "I DO"</h2>
+      <p class="section-intro">Little moments, beautiful memories, and a love that lasts forever.</p>
       <div id="galleryGrid" class="gallery-grid">
         <div class="gallery-placeholder">Add your photographs in the assets folder and list them in config.js.</div>
       </div>
@@ -145,41 +145,79 @@
       <div class="gift-note" id="giftDetails">Gift details or preferred options can be added here.</div>
     </section>
 
-    <section class="rsvp-section section" id="rsvp">
-      <div class="section-kicker">KINDLY RESPOND</div>
-      <h2>Will you join us?</h2>
-      <p class="section-intro">Please enter the invitation code provided with your invitation.</p>
-      <form id="rsvpForm" class="rsvp-form">
-        <label for="inviteCode">Invitation code</label>
-        <input id="inviteCode" name="code" type="text" placeholder="e.g. JM001" required autocomplete="off">
-        <label for="guestName">Name on invitation</label>
-        <input id="guestName" name="guestName" type="text" placeholder="Your full name" required>
-        <label for="attendance">Will you be attending?</label>
-        <select id="attendance" name="attending" required>
-          <option value="">Please select</option>
-          <option value="yes">Joyfully accepts</option>
-          <option value="no">Regretfully declines</option>
-        </select>
-        <div id="guestCountWrap" class="hidden">
-          <label for="guestCount">Total number attending (including you)</label>
-          <select id="guestCount" name="guestCount"><option value="">Select number</option></select>
-          <p class="form-hint" id="guestLimitHint"></p>
-          <label for="companions">Names of additional guests (if any)</label>
-          <textarea id="companions" name="companions" rows="3" placeholder="Enter each additional guest's full name"></textarea>
-        </div>
-        <label for="phone">Contact number (optional)</label>
-        <input id="phone" name="phone" type="tel" placeholder="09XX XXX XXXX">
-        <button class="solid-button" type="submit" id="rsvpSubmit">SUBMIT RSVP</button>
-        <p id="rsvpMessage" class="form-message" role="status"></p>
-        <p class="privacy-note">Your response will be used only for wedding attendance coordination.</p>
-      </form>
-    </section>
-  </main>
+   
+<section class="rsvp-section section" id="rsvp">
+  <div class="section-kicker">KINDLY RESPOND</div>
+  <h2>Will you join us?</h2>
+  <p class="section-intro">We kindly ask you to confirm your attendance on or before [RSVP DEADLINE].</p>
+
+  <form id="rsvpForm" class="rsvp-form">
+
+    <label for="guestName">Full Name</label>
+    <input
+      id="guestName"
+      name="guestName"
+      type="text"
+      placeholder="Enter your full name"
+      required
+    >
+
+    <label for="phone">Mobile Number</label>
+    <input
+      id="phone"
+      name="phone"
+      type="tel"
+      placeholder="09XX XXX XXXX"
+      required
+    >
+
+    <label for="attendance">Will you be attending?</label>
+    <select id="attendance" name="attending" required>
+      <option value="">Please select</option>
+      <option value="yes">Joyfully Accept</option>
+      <option value="no">Regretfully Decline</option>
+    </select>
+
+    <div id="guestCountWrap" class="hidden">
+      <label for="guestCount">Total number attending (including you)</label>
+      <select id="guestCount" name="guestCount" required>
+        <option value="">Select number</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+    </div>
+
+    <label for="message">Message to the Couple (Optional)</label>
+    <textarea
+      id="message"
+      name="message"
+      rows="3"
+      placeholder="Leave a short message for Mel & Jacky..."
+    ></textarea>
+
+    <button class="solid-button" type="submit" id="rsvpSubmit">
+      SUBMIT RSVP
+    </button>
+
+    <p id="rsvpMessage" class="form-message" role="status"></p>
+
+    <p class="privacy-note">
+      Your response will be used only for wedding attendance coordination.
+      You may submit an updated response if your plans change.
+    </p>
+
+  </form>
+</section>
+</main>
+
 
   <footer class="footer">
     <div class="footer-monogram">J <span>&amp;</span> M</div>
     <p>WITH LOVE AND GRATITUDE</p>
-    <h2>Jacky &amp; Mel</h2>
+    <h2>Mel &amp; Jacky</h2>
     <p id="footerDate">MAY 18, 2027</p>
     <small>MADE WITH LOVE · 2027</small>
   </footer>
