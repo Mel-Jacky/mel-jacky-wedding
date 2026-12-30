@@ -1,7 +1,19 @@
+
 (() => {
   const $ = (id) => document.getElementById(id);
-  const setText = (id, value) => { if ($(id) && value) $(id).textContent = value; };
-  const setMap = (id, url) => { const el = $(id); if (!el) return; if (url) { el.href = url; } else { el.hidden = true; } };
+  const setText = (id, value) => {
+    if ($(id) && value) $(id).textContent = value;
+  };
+
+  const setMap = (id, url) => {
+    const el = $(id);
+    if (!el) return;
+    if (url) {
+      el.href = url;
+    } else {
+      el.hidden = true;
+    }
+  };
 
   setText("heroNameOne", WEDDING.couple.firstNameOne);
   setText("heroNameTwo", WEDDING.couple.firstNameTwo);
@@ -24,16 +36,25 @@
 
   // Countdown
   const target = new Date(WEDDING.date).getTime();
+
   function updateCountdown() {
     let diff = Math.max(0, target - Date.now());
-    const units = { days: 86400000, hours: 3600000, minutes: 60000, seconds: 1000 };
+    const units = {
+      days: 86400000,
+      hours: 3600000,
+      minutes: 60000,
+      seconds: 1000
+    };
+
     for (const [id, size] of Object.entries(units)) {
       const value = Math.floor(diff / size);
       setText(id, String(value).padStart(2, "0"));
       diff %= size;
     }
   }
-  updateCountdown(); setInterval(updateCountdown, 1000);
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
 
   // Mobile navigation
   $("menuToggle").addEventListener("click", () => {
@@ -41,9 +62,12 @@
     const open = nav.classList.toggle("open");
     $("menuToggle").setAttribute("aria-expanded", String(open));
   });
-  document.querySelectorAll("#mainNav a").forEach(a => a.addEventListener("click", () => $("mainNav").classList.remove("open")));
 
- 
+  document.querySelectorAll("#mainNav a").forEach(a =>
+    a.addEventListener("click", () =>
+      $("mainNav").classList.remove("open")
+    )
+  );
 
   // Entourage
   const groups = $("entourageGroups");
@@ -103,263 +127,272 @@
     console.error("Entourage container or data is missing.");
   }
 
-
-
   // Gallery
   const gallery = $("galleryGrid");
+
   if (WEDDING.gallery && WEDDING.gallery.length) {
-    gallery.innerHTML = WEDDING.gallery.map((src, i) => `<img src="${escapeAttr(src)}" alt="Jacky and Mel wedding memory ${i+1}" loading="lazy">`).join("");
+    gallery.innerHTML = WEDDING.gallery.map((src, i) =>
+      `<img src="${escapeAttr(src)}" alt="Mel and Jacky wedding memory ${i + 1}" loading="lazy">`
+    ).join("");
   }
 
   // YouTube embed
   if (WEDDING.youtubeUrl) {
     const id = getYouTubeId(WEDDING.youtubeUrl);
-    if (id) $("videoContainer").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="Jacky and Mel wedding video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
+
+    if (id) {
+      $("videoContainer").innerHTML = `
+        <iframe
+          id="weddingYouTubePlayer"
+          src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?enablejsapi=1&playsinline=1&origin=${encodeURIComponent(window.location.origin)}"
+          title="Mel and Jacky wedding video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      `;
+
+      // Load YouTube Player API
+      window.onYouTubeIframeAPIReady = initializeWeddingYouTubePlayer;
+
+      const youtubeScript = document.createElement("script");
+      youtubeScript.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(youtubeScript);
+    }
   }
 
- // YouTube embed
-if (WEDDING.youtubeUrl) {
-  const id = getYouTubeId(WEDDING.youtubeUrl);
+  // Music
+  const audio = $("weddingAudio");
+  const musicButton = $("musicToggle");
 
-  if (id) {
-    $("videoContainer").innerHTML = `
-      <iframe
-        id="weddingYouTubePlayer"
-        src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?enablejsapi=1&playsinline=1&origin=${encodeURIComponent(window.location.origin)}"
-        title="Mel and Jacky wedding video"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-        loading="lazy">
-      </iframe>
-    `;
+  let videoIsPlaying = false;
+  let resumeMusicAfterVideo = false;
+  let userPausedMusic = false;
 
-    // Load YouTube Player API
-    window.onYouTubeIframeAPIReady = initializeWeddingYouTubePlayer;
-
-    const youtubeScript = document.createElement("script");
-    youtubeScript.src = "https://www.youtube.com/iframe_api";
-    document.head.appendChild(youtubeScript);
-  }
-}
-
-// Music
-const audio = $("weddingAudio");
-const musicButton = $("musicToggle");
-
-let videoIsPlaying = false;
-let resumeMusicAfterVideo = false;
-let userPausedMusic = false;
-
-function updateMusicButton(label) {
-  const buttonLabel = musicButton?.querySelector("span");
-  if (buttonLabel) buttonLabel.textContent = label;
-}
-
-async function playBackgroundMusic() {
-  if (!audio || !audio.src || videoIsPlaying) return;
-
-  try {
-    await audio.play();
-    updateMusicButton("PAUSE MUSIC");
-  } catch {
-    updateMusicButton("TAP TO PLAY");
-  }
-}
-
-if (audio && musicButton) {
-  if (WEDDING.musicFile) {
-    audio.src = WEDDING.musicFile;
-    audio.loop = true;
-
-    // Attempt automatic playback
-    playBackgroundMusic();
-  } else {
-    musicButton.disabled = true;
+  function updateMusicButton(label) {
+    const buttonLabel = musicButton?.querySelector("span");
+    if (buttonLabel) buttonLabel.textContent = label;
   }
 
-  musicButton.addEventListener("click", async () => {
-    if (!audio.src) return;
+  async function playBackgroundMusic() {
+    if (!audio || !audio.src || videoIsPlaying) return;
 
-    if (audio.paused) {
-      userPausedMusic = false;
+    try {
+      await audio.play();
+      updateMusicButton("PAUSE MUSIC");
+    } catch {
+      updateMusicButton("TAP TO PLAY");
+    }
+  }
 
-      if (!videoIsPlaying) {
-        await playBackgroundMusic();
-      }
+  if (audio && musicButton) {
+    if (WEDDING.musicFile) {
+      audio.src = WEDDING.musicFile;
+      audio.loop = true;
+      playBackgroundMusic();
     } else {
-      userPausedMusic = true;
-      audio.pause();
-      updateMusicButton("PLAY MUSIC");
+      musicButton.disabled = true;
     }
-  });
-}
 
-// Detect when the wedding video plays or stops
-function initializeWeddingYouTubePlayer() {
-  const videoFrame = $("weddingYouTubePlayer");
+    musicButton.addEventListener("click", async () => {
+      if (!audio.src) return;
 
-  if (!videoFrame || !window.YT || !window.YT.Player) return;
+      if (audio.paused) {
+        userPausedMusic = false;
 
-  new YT.Player(videoFrame, {
-    events: {
-      onStateChange: function(event) {
-
-        // Video started
-        if (event.data === YT.PlayerState.PLAYING) {
-          videoIsPlaying = true;
-          resumeMusicAfterVideo = !audio.paused;
-
-          if (!audio.paused) {
-            audio.pause();
-            updateMusicButton("PLAY MUSIC");
-          }
+        if (!videoIsPlaying) {
+          await playBackgroundMusic();
         }
+      } else {
+        userPausedMusic = true;
+        audio.pause();
+        updateMusicButton("PLAY MUSIC");
+      }
+    });
+  }
 
-        // Video paused or finished
-        if (
-          event.data === YT.PlayerState.PAUSED ||
-          event.data === YT.PlayerState.ENDED
-        ) {
-          videoIsPlaying = false;
+  // Detect when the wedding video plays or stops
+  function initializeWeddingYouTubePlayer() {
+    const videoFrame = $("weddingYouTubePlayer");
 
-          if (resumeMusicAfterVideo && !userPausedMusic) {
-            resumeMusicAfterVideo = false;
-            playBackgroundMusic();
-          } else {
-            resumeMusicAfterVideo = false;
+    if (!videoFrame || !window.YT || !window.YT.Player) return;
+
+    new YT.Player(videoFrame, {
+      events: {
+        onStateChange: function(event) {
+
+          // Video started
+          if (event.data === YT.PlayerState.PLAYING) {
+            videoIsPlaying = true;
+            resumeMusicAfterVideo = !audio.paused;
+
+            if (!audio.paused) {
+              audio.pause();
+              updateMusicButton("PLAY MUSIC");
+            }
+          }
+
+          // Video paused or finished
+          if (
+            event.data === YT.PlayerState.PAUSED ||
+            event.data === YT.PlayerState.ENDED
+          ) {
+            videoIsPlaying = false;
+
+            if (resumeMusicAfterVideo && !userPausedMusic) {
+              resumeMusicAfterVideo = false;
+              playBackgroundMusic();
+            } else {
+              resumeMusicAfterVideo = false;
+            }
           }
         }
       }
+    });
+  }
+
+  // RSVP
+  const attendance = $("attendance");
+  const guestCount = $("guestCount");
+  const guestCountWrap = $("guestCountWrap");
+  const rsvpForm = $("rsvpForm");
+  const rsvpSubmit = $("rsvpSubmit");
+  const rsvpMessage = $("rsvpMessage");
+
+  // Use our own incomplete-entry notification
+  rsvpForm.noValidate = true;
+
+  // Show guest count only when the guest accepts
+  attendance.addEventListener("change", () => {
+    const isAttending = attendance.value === "yes";
+
+    guestCountWrap.classList.toggle("hidden", !isAttending);
+    guestCount.required = isAttending;
+
+    if (!isAttending) {
+      guestCount.value = "";
     }
   });
-}
- 
- // RSVP: Simple guest confirmation without invitation codes
 
+  // Submit RSVP
+  rsvpForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-const attendance = $("attendance");
-const guestCount = $("guestCount");
-const guestCountWrap = $("guestCountWrap");
-const rsvpForm = $("rsvpForm");
-const rsvpSubmit = $("rsvpSubmit");
-const rsvpMessage = $("rsvpMessage");
+    const generalError = "Your RSVP could not be submitted.";
 
-// Show guest count only when the guest accepts
-attendance.addEventListener("change", () => {
-  const isAttending = attendance.value === "yes";
+    if (!WEDDING.rsvpEndpoint) {
+      alert(generalError);
+      rsvpMessage.textContent = generalError;
+      return;
+    }
 
-  guestCountWrap.classList.toggle("hidden", !isAttending);
-  guestCount.required = isAttending;
+    const payload = {
+      action: "submit",
+      guestName: $("guestName").value.trim(),
+      phone: $("phone").value.trim(),
+      attending: attendance.value,
+      guestCount: attendance.value === "yes"
+        ? Number(guestCount.value)
+        : 0,
+      message: $("message").value.trim()
+    };
 
-  if (!isAttending) {
-    guestCount.value = "";
-  }
-});
-
-// Submit RSVP
-rsvpForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  if (!WEDDING.rsvpEndpoint) {
-    alert("Sorry, we could not submit your response. Please check your name or mobile number.");
-    return;
-  }
-
-  const payload = {
-    action: "submit",
-    guestName: $("guestName").value.trim(),
-    phone: $("phone").value.trim(),
-    attending: attendance.value,
-    guestCount: attendance.value === "yes"
-      ? Number(guestCount.value)
-      : 0,
-    message: $("message").value.trim()
-  };
-
-  if (!payload.guestName || !payload.phone || !payload.attending) {
-    rsvpMessage.textContent = "Please complete all required fields.";
-    return;
-  }
-
-  if (
-    payload.attending === "yes" &&
-    (!payload.guestCount || payload.guestCount < 1 || payload.guestCount > 5)
-  ) {
-    rsvpMessage.textContent =
-      "Please select the total number of people attending.";
-    return;
-  }
-
-  rsvpSubmit.disabled = true;
-  rsvpSubmit.textContent = "SENDING...";
-  rsvpMessage.textContent = "Submitting your response...";
-
-  try {
-    const result = await postData(payload);
-
-    if (result.ok) {
-     alert("RSVP updated! See you in our wedding.");
-
-    rsvpMessage.textContent = "RSVP updated! See you in our wedding.";
-      rsvpMessage.classList.remove("error");
-      rsvpMessage.classList.add("success");
-
-      rsvpForm.reset();
-      guestCountWrap.classList.add("hidden");
-      guestCount.required = false;
-
-    } else if (
-      result.message &&
-      result.message.includes("This guest name is already registered")
+    // Check incomplete entry
+    if (
+      !payload.guestName ||
+      !payload.phone ||
+      !payload.attending ||
+      (payload.attending === "yes" &&
+        (!payload.guestCount ||
+         payload.guestCount < 1 ||
+         payload.guestCount > 5))
     ) {
-      alert("Sorry, this guest name is already registered with another mobile number. Please use the same number you used for your previous RSVP.");
+      const incompleteMessage = "Please complete the necessary details.";
 
-      rsvpMessage.textContent = "Your RSVP could not be submitted.";
+      alert(incompleteMessage);
+      rsvpMessage.textContent = incompleteMessage;
       rsvpMessage.classList.remove("success");
       rsvpMessage.classList.add("error");
-
-    } else {
-      alert("Sorry, we could not submit your response. Please check your name or mobile number.");
-
-      rsvpMessage.textContent = "Your RSVP could not be submitted.";
-      rsvpMessage.classList.remove("success");
-      rsvpMessage.classList.add("error");
+      return;
     }
 
-  } catch (error) {
-    alert("Sorry, we could not submit your response. Please check your name or mobile number.");
+    rsvpSubmit.disabled = true;
+    rsvpSubmit.textContent = "SENDING...";
+    rsvpMessage.textContent = "Submitting your response...";
 
-    rsvpMessage.textContent = "There was a connection problem.";
-    rsvpMessage.classList.remove("success");
-    rsvpMessage.classList.add("error");
+    try {
+      const result = await postData(payload);
 
-  } finally {
-    rsvpSubmit.disabled = false;
-    rsvpSubmit.textContent = "SUBMIT RSVP";
-  }
-});
+      if (result.ok) {
+        // The backend distinguishes new RSVP from updated RSVP
+        alert(result.message);
 
-// Send RSVP data to Google Apps Script
-async function postData(data) {
-  const response = await fetch(WEDDING.rsvpEndpoint, {
-    method: "POST",
-    body: JSON.stringify(data)
+        rsvpMessage.textContent = result.message;
+        rsvpMessage.classList.remove("error");
+        rsvpMessage.classList.add("success");
+
+        rsvpForm.reset();
+        guestCountWrap.classList.add("hidden");
+        guestCount.required = false;
+
+      } else {
+        // Show the exact error message returned by the backend
+        const errorMessage = result.message || generalError;
+
+        alert(errorMessage);
+
+        rsvpMessage.textContent = errorMessage;
+        rsvpMessage.classList.remove("success");
+        rsvpMessage.classList.add("error");
+      }
+
+    } catch (error) {
+      alert(generalError);
+
+      rsvpMessage.textContent = generalError;
+      rsvpMessage.classList.remove("success");
+      rsvpMessage.classList.add("error");
+
+    } finally {
+      rsvpSubmit.disabled = false;
+      rsvpSubmit.textContent = "SUBMIT RSVP";
+    }
   });
 
-  return await response.json();
-}
+  // Send RSVP data to Google Apps Script
+  async function postData(data) {
+    const response = await fetch(WEDDING.rsvpEndpoint, {
+      method: "POST",
+      body: JSON.stringify(data)
+    });
 
+    return await response.json();
+  }
 
   function getYouTubeId(url) {
     try {
       const u = new URL(url);
       if (u.hostname.includes("youtu.be")) return u.pathname.slice(1);
-      if (u.hostname.includes("youtube.com")) return u.searchParams.get("v") || u.pathname.split("/").pop();
+      if (u.hostname.includes("youtube.com")) {
+        return u.searchParams.get("v") || u.pathname.split("/").pop();
+      }
     } catch {}
     return "";
   }
-  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-  function escapeAttr(s) { return escapeHtml(s); }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[c]));
+  }
+
+  function escapeAttr(s) {
+    return escapeHtml(s);
+  }
 })();
 
 function renderStory(elementId, storyText) {
