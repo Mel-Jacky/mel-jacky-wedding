@@ -6,13 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#829db8">
   <meta name="description" content="Join Mel and Jacky as they celebrate their wedding on May 18, 2027.">
-
   <title>Mel &amp; Jacky | Wedding Celebration</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Italianno&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -24,18 +22,17 @@
   </div>
 
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Mel and Jacky home">
-      M <span>&amp;</span> J
+    <a class="brand monogram" href="#home" aria-label="Mel and Jacky home">
+      <span class="monogram-letters">
+        <span class="monogram-m">M</span><span class="monogram-j">J</span>
+      </span>
+      <span class="monogram-rings" aria-hidden="true">
+        <i></i><i></i>
+      </span>
     </a>
 
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-      type="button"
-      aria-label="Open navigation"
-      aria-expanded="false">
-      ☰
-    </button>
+    <button class="menu-toggle" id="menuToggle" type="button"
+      aria-label="Open navigation" aria-expanded="false">☰</button>
 
     <nav id="mainNav" aria-label="Main navigation">
       <a href="#story">OUR STORY</a>
@@ -48,16 +45,19 @@
 
   <main>
 
-    <!-- HERO -->
+    <!-- HERO / COVER -->
     <section class="hero" id="home">
-      <div class="hero-shade"></div>
 
-      <div class="hero-ornament hero-ornament-left">❧</div>
-      <div class="hero-ornament hero-ornament-right">❧</div>
+      <div class="hero-photo-wrap">
+        <img
+          class="hero-portrait"
+          src="assets/hero-couple.jpg"
+          alt="Mel and Jacky"
+          fetchpriority="high">
+      </div>
 
       <div class="hero-content">
         <p class="eyebrow">TOGETHER WITH THEIR FAMILIES</p>
-
         <p class="hero-intro">Joyfully invite you to celebrate</p>
 
         <h1>
@@ -66,13 +66,9 @@
           <span id="heroNameTwo">Jacky</span>
         </h1>
 
-        <p class="hero-subtitle">
-          THE BEGINNING OF FOREVER
-        </p>
+        <p class="hero-subtitle">THE BEGINNING OF FOREVER</p>
 
-        <div class="hero-rule">
-          <span>✧</span>
-        </div>
+        <div class="hero-rule"><span>✧</span></div>
 
         <p class="hero-date" id="heroDate">MAY 18, 2027</p>
 
@@ -92,25 +88,10 @@
       <h2>Until we say “I do”</h2>
 
       <div class="countdown" aria-live="polite">
-        <div>
-          <strong id="days">—</strong>
-          <span>DAYS</span>
-        </div>
-
-        <div>
-          <strong id="hours">—</strong>
-          <span>HOURS</span>
-        </div>
-
-        <div>
-          <strong id="minutes">—</strong>
-          <span>MINUTES</span>
-        </div>
-
-        <div>
-          <strong id="seconds">—</strong>
-          <span>SECONDS</span>
-        </div>
+        <div><strong id="days">—</strong><span>DAYS</span></div>
+        <div><strong id="hours">—</strong><span>HOURS</span></div>
+        <div><strong id="minutes">—</strong><span>MINUTES</span></div>
+        <div><strong id="seconds">—</strong><span>SECONDS</span></div>
       </div>
     </section>
 
@@ -120,7 +101,6 @@
       <h2>Our Parents</h2>
 
       <div class="parents-layout">
-
         <article class="parent-card">
           <div class="parent-flourish">❧</div>
           <p class="parent-label">PARENTS OF THE GROOM</p>
@@ -130,9 +110,7 @@
           </div>
         </article>
 
-        <div class="parents-divider">
-          <span>&amp;</span>
-        </div>
+        <div class="parents-divider"><span>&amp;</span></div>
 
         <article class="parent-card">
           <div class="parent-flourish">❧</div>
@@ -142,7 +120,6 @@
             <p>Lolita E. Sevilla</p>
           </div>
         </article>
-
       </div>
     </section>
 
@@ -152,13 +129,9 @@
       <h2>Our Love Story</h2>
 
       <div class="story-layout">
-
         <div class="story-photo photo-frame">
-          <img
-            id="storyImage"
-            src="assets/couple-story.jpg"
-            alt="Mel and Jacky together"
-            loading="lazy">
+          <img id="storyImage" src="assets/couple-story.jpg"
+            alt="Mel and Jacky together" loading="lazy">
         </div>
 
         <div class="story-copy">
@@ -170,10 +143,8 @@
               Now, with grateful hearts, we are beginning our next chapter.
             </p>
           </div>
-
           <p class="signature">With love, Mel &amp; Jacky</p>
         </div>
-
       </div>
     </section>
 
@@ -186,88 +157,48 @@
       </p>
 
       <div class="detail-grid">
-
         <article class="detail-card">
           <div class="detail-image">
-            <img
-              src="assets/church.jpeg"
-              alt="St. James, The Greater Parish Church"
-              loading="lazy">
+            <img src="assets/church.jpeg"
+              alt="St. James, The Greater Parish Church" loading="lazy">
           </div>
-
           <div class="detail-icon">✧</div>
           <h3>THE CEREMONY</h3>
-
-          <p class="detail-name" id="churchName">
-            St. James, The Greater Parish Church
-          </p>
-
-          <p id="churchAddress">
-            Zone III (Poblacion), Libon, Albay
-          </p>
-
+          <p class="detail-name" id="churchName">St. James, The Greater Parish Church</p>
+          <p id="churchAddress">Zone III (Poblacion), Libon, Albay</p>
           <p class="detail-time" id="ceremonyTime">8:30 AM</p>
-
-          <a
-            id="churchMap"
-            class="text-link"
+          <a id="churchMap" class="text-link"
             href="https://maps.app.goo.gl/LYwsHMkPh5QYyf558"
-            target="_blank"
-            rel="noopener">
-            VIEW MAP ↗
-          </a>
+            target="_blank" rel="noopener">VIEW MAP ↗</a>
         </article>
 
         <article class="detail-card">
           <div class="detail-image">
-            <img
-              src="assets/reception-venue.jpg"
-              alt="Libon Macapagal Gymnasium"
-              loading="lazy">
+            <img src="assets/reception-venue.jpg"
+              alt="Libon Macapagal Gymnasium" loading="lazy">
           </div>
-
           <div class="detail-icon">♡</div>
           <h3>THE RECEPTION</h3>
-
-          <p class="detail-name" id="receptionName">
-            Libon Macapagal Gymnasium
-          </p>
-
+          <p class="detail-name" id="receptionName">Libon Macapagal Gymnasium</p>
           <p id="receptionAddress">Libon, Albay</p>
-
           <p class="detail-time" id="receptionTime">10:00 AM</p>
-
-          <a
-            id="receptionMap"
-            class="text-link"
+          <a id="receptionMap" class="text-link"
             href="https://maps.app.goo.gl/QNbTHEhmt7XKoNsg8"
-            target="_blank"
-            rel="noopener">
-            VIEW MAP ↗
-          </a>
+            target="_blank" rel="noopener">VIEW MAP ↗</a>
         </article>
 
         <article class="detail-card dress-code-card">
           <div class="detail-icon">✧</div>
           <h3>DRESS CODE</h3>
-
-          <p class="detail-name" id="dressCodeTitle">
-            Formal / Semi-formal
-          </p>
-
+          <p class="detail-name" id="dressCodeTitle">Formal / Semi-formal</p>
           <p id="dressCodeText">
             Please wear your preferred formal attire. Our wedding motif is
             Ash Blue, with ivory and champagne as supporting colors.
           </p>
-
           <div class="swatches" aria-label="Wedding color palette">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
+            <span></span><span></span><span></span><span></span>
           </div>
         </article>
-
       </div>
     </section>
 
@@ -275,11 +206,9 @@
     <section class="section entourage-section" id="entourage">
       <div class="section-kicker">THE PEOPLE WE LOVE</div>
       <h2>Our Entourage</h2>
-
       <p class="section-intro">
         With the love and support of our family and friends.
       </p>
-
       <div id="entourageGroups" class="entourage-groups"></div>
     </section>
 
@@ -287,11 +216,9 @@
     <section class="section gallery-section" id="gallery">
       <div class="section-kicker">A GLIMPSE TO FOREVER</div>
       <h2>Moments before ‘I DO’</h2>
-
       <p class="section-intro">
         Little moments, beautiful memories, and a love that lasts forever.
       </p>
-
       <div id="galleryGrid" class="gallery-grid">
         <div class="gallery-placeholder">
           Add your photographs in the assets folder and list them in config.js.
@@ -303,11 +230,7 @@
     <section class="section video-section">
       <div class="section-kicker">A MOMENT TO REMEMBER</div>
       <h2>Our Video</h2>
-
-      <p class="section-intro">
-        A little glimpse of our story.
-      </p>
-
+      <p class="section-intro">A little glimpse of our story.</p>
       <div class="video-frame" id="videoContainer">
         <p>Add a YouTube video link in config.js to show your video here.</p>
       </div>
@@ -316,19 +239,15 @@
     <!-- MUSIC -->
     <section class="music-section">
       <div class="music-decoration">❧</div>
-
       <div>
         <p class="eyebrow">A SOUNDTRACK FOR OUR DAY</p>
         <h2>Play our song</h2>
         <p>Tap below to listen while you explore our invitation.</p>
       </div>
-
       <button class="music-button" id="musicToggle" type="button">
         ♫ <span>PLAY MUSIC</span>
       </button>
-
       <audio id="weddingAudio" loop></audio>
-
       <p class="music-note">
         Music starts only when you press play. Your browser may block automatic playback.
       </p>
@@ -338,12 +257,10 @@
     <section class="section gifts-section" id="gifts">
       <div class="section-kicker">YOUR PRESENCE IS OUR GREATEST GIFT</div>
       <h2>Gift Preferences</h2>
-
       <p class="section-intro" id="giftMessage">
         Your presence and prayers are more than enough. Should you wish to
         give, a monetary gift will be gratefully appreciated.
       </p>
-
       <div class="gift-note" id="giftDetails">
         Gift details or preferred options can be added here.
       </div>
@@ -353,31 +270,19 @@
     <section class="section rsvp-section" id="rsvp">
       <div class="section-kicker">KINDLY RESPOND</div>
       <h2>Will you join us?</h2>
-
       <p class="section-intro">
         We kindly ask you to confirm your attendance on or before [RSVP DEADLINE].
       </p>
 
       <form id="rsvpForm" class="rsvp-form">
-
         <label for="guestName">Full Name</label>
-        <input
-          id="guestName"
-          name="guestName"
-          type="text"
-          placeholder="Enter your full name"
-          required>
+        <input id="guestName" name="guestName" type="text"
+          placeholder="Enter your full name" required>
 
         <label for="phone">Mobile Number</label>
-        <input
-          id="phone"
-          name="phone"
-          type="tel"
-          placeholder="09XX XXX XXXX"
-          maxlength="11"
-          inputmode="numeric"
-          pattern="[0-9]{11}"
-          required
+        <input id="phone" name="phone" type="tel"
+          placeholder="09XX XXX XXXX" maxlength="11"
+          inputmode="numeric" pattern="[0-9]{11}" required
           aria-describedby="phoneError">
 
         <small id="phoneError" class="phone-error" hidden>
@@ -392,10 +297,7 @@
         </select>
 
         <div id="guestCountWrap" class="hidden">
-          <label for="guestCount">
-            Total number attending (including you)
-          </label>
-
+          <label for="guestCount">Total number attending (including you)</label>
           <select id="guestCount" name="guestCount" required>
             <option value="">Select number</option>
             <option value="1">1</option>
@@ -407,10 +309,7 @@
         </div>
 
         <label for="message">Message to the Couple (Optional)</label>
-        <textarea
-          id="message"
-          name="message"
-          rows="3"
+        <textarea id="message" name="message" rows="3"
           placeholder="Leave a short message for Mel & Jacky..."></textarea>
 
         <button class="solid-button" type="submit" id="rsvpSubmit">
@@ -423,7 +322,6 @@
           Your response will be used only for wedding attendance coordination.
           You may submit an updated response if your plans change.
         </p>
-
       </form>
     </section>
 
@@ -433,18 +331,19 @@
   <footer class="footer">
     <div class="footer-flourish">✧ ❧ ✧</div>
 
-    <div class="footer-monogram">M <span>&amp;</span> J</div>
+    <div class="footer-monogram monogram" aria-label="Mel and Jacky monogram">
+      <span class="monogram-letters">
+        <span class="monogram-m">M</span><span class="monogram-j">J</span>
+      </span>
+      <span class="monogram-rings" aria-hidden="true">
+        <i></i><i></i>
+      </span>
+    </div>
 
     <p>WITH LOVE AND GRATITUDE</p>
-
     <h2>Mel &amp; Jacky</h2>
-
     <p id="footerDate">MAY 18, 2027</p>
-
-    <p class="footer-hashtag" id="weddingHashtag">
-      #alovethatMELtsforJACKY
-    </p>
-
+    <p class="footer-hashtag" id="weddingHashtag">#alovethatMELtsforJACKY</p>
     <small>MADE WITH LOVE · 2027</small>
   </footer>
 
