@@ -251,123 +251,166 @@
     });
   }
 
-  // RSVP
-  const attendance = $("attendance");
-  const guestCount = $("guestCount");
-  const guestCountWrap = $("guestCountWrap");
-  const rsvpForm = $("rsvpForm");
-  const rsvpSubmit = $("rsvpSubmit");
-  const rsvpMessage = $("rsvpMessage");
+  
+// RSVP
+const attendance = $("attendance");
+const guestCount = $("guestCount");
+const guestCountWrap = $("guestCountWrap");
+const rsvpForm = $("rsvpForm");
+const rsvpSubmit = $("rsvpSubmit");
+const rsvpMessage = $("rsvpMessage");
+const phone = $("phone");
+const phoneError = $("phoneError");
 
-  // Use our own incomplete-entry notification
-  rsvpForm.noValidate = true;
+// Use our own validation messages
+rsvpForm.noValidate = true;
 
-  // Show guest count only when the guest accepts
-  attendance.addEventListener("change", () => {
-    const isAttending = attendance.value === "yes";
+// Validate mobile number
+function validatePhone() {
+  const isComplete = /^[0-9]{11}$/.test(phone.value);
 
-    guestCountWrap.classList.toggle("hidden", !isAttending);
-    guestCount.required = isAttending;
+  phone.classList.toggle("invalid", !isComplete);
 
-    if (!isAttending) {
-      guestCount.value = "";
-    }
-  });
+  if (phoneError) {
+    phoneError.hidden = isComplete;
+  }
 
-  // Submit RSVP
-  rsvpForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+  return isComplete;
+}
 
-    const generalError = "Your RSVP could not be submitted.";
+// Allow digits only, maximum 11
+phone.addEventListener("input", () => {
+  phone.value = phone.value.replace(/\D/g, "").slice(0, 11);
 
-    if (!WEDDING.rsvpEndpoint) {
-      alert(generalError);
-      rsvpMessage.textContent = generalError;
-      return;
-    }
+  if (phone.value.length === 11) {
+    validatePhone();
+  } else if (phone.classList.contains("invalid")) {
+    validatePhone();
+  }
+});
 
-    const payload = {
-      action: "submit",
-      guestName: $("guestName").value.trim(),
-      phone: $("phone").value.trim(),
-      attending: attendance.value,
-      guestCount: attendance.value === "yes"
-        ? Number(guestCount.value)
-        : 0,
-      message: $("message").value.trim()
-    };
+// Show guest count only when the guest accepts
+attendance.addEventListener("change", () => {
+  const isAttending = attendance.value === "yes";
 
-    // Check incomplete entry
-    if (
-      !payload.guestName ||
-      !payload.phone ||
-      !payload.attending ||
-      (payload.attending === "yes" &&
-        (!payload.guestCount ||
-         payload.guestCount < 1 ||
-         payload.guestCount > 5))
-    ) {
-      const incompleteMessage = "Please complete the necessary details.";
+  guestCountWrap.classList.toggle("hidden", !isAttending);
+  guestCount.required = isAttending;
 
-      alert(incompleteMessage);
-      rsvpMessage.textContent = incompleteMessage;
-      rsvpMessage.classList.remove("success");
-      rsvpMessage.classList.add("error");
-      return;
-    }
+  if (!isAttending) {
+    guestCount.value = "";
+  }
+});
 
-    rsvpSubmit.disabled = true;
-    rsvpSubmit.textContent = "SENDING...";
-    rsvpMessage.textContent = "Submitting your response...";
+// Submit RSVP
+rsvpForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-    try {
-      const result = await postData(payload);
+  const generalError = "Your RSVP could not be submitted.";
+  const incompleteMessage = "Please complete the necessary details.";
 
-      if (result.ok) {
-        // The backend distinguishes new RSVP from updated RSVP
-        alert(result.message);
+  if (!WEDDING.rsvpEndpoint) {
+    alert(generalError);
+    rsvpMessage.textContent = generalError;
+    return;
+  }
 
-        rsvpMessage.textContent = result.message;
-        rsvpMessage.classList.remove("error");
-        rsvpMessage.classList.add("success");
+  const payload = {
+    action: "submit",
+    guestName: $("guestName").value.trim(),
+    phone: phone.value.trim(),
+    attending: attendance.value,
+    guestCount: attendance.value === "yes"
+      ? Number(guestCount.value)
+      : 0,
+    message: $("message").value.trim()
+  };
 
-        rsvpForm.reset();
-        guestCountWrap.classList.add("hidden");
-        guestCount.required = false;
+  // Check incomplete mobile number first
+  if (!validatePhone()) {
+    phone.focus();
+    return;
+  }
 
-      } else {
-        // Show the exact error message returned by the backend
-        const errorMessage = result.message || generalError;
+  // Check other required details
+  if (
+    !payload.guestName ||
+    !payload.attending ||
+    (payload.attending === "yes" &&
+      (!payload.guestCount ||
+       payload.guestCount < 1 ||
+       payload.guestCount > 5))
+  ) {
+    alert(incompleteMessage);
 
-        alert(errorMessage);
+    rsvpMessage.textContent = incompleteMessage;
+    rsvpMessage.classList.remove("success");
+    rsvpMessage.classList.add("error");
+    return;
+  }
 
-        rsvpMessage.textContent = errorMessage;
-        rsvpMessage.classList.remove("success");
-        rsvpMessage.classList.add("error");
+  rsvpSubmit.disabled = true;
+  rsvpSubmit.textContent = "SENDING...";
+  rsvpMessage.textContent = "Submitting your response...";
+  rsvpMessage.classList.remove("success", "error");
+
+  try {
+    const result = await postData(payload);
+
+    if (result.ok) {
+      alert(result.message);
+
+      rsvpMessage.textContent = result.message;
+      rsvpMessage.classList.remove("error");
+      rsvpMessage.classList.add("success");
+
+      rsvpForm.reset();
+      guestCountWrap.classList.add("hidden");
+      guestCount.required = false;
+
+      phone.classList.remove("invalid");
+      if (phoneError) {
+        phoneError.hidden = true;
       }
 
-    } catch (error) {
-      alert(generalError);
+    } else {
+      const errorMessage = result.message || generalError;
 
-      rsvpMessage.textContent = generalError;
+      // Handle mobile number validation returned by backend
+      if (errorMessage === "Mobile number incomplete.") {
+        validatePhone();
+        phone.focus();
+        return;
+      }
+
+      alert(errorMessage);
+
+      rsvpMessage.textContent = errorMessage;
       rsvpMessage.classList.remove("success");
       rsvpMessage.classList.add("error");
-
-    } finally {
-      rsvpSubmit.disabled = false;
-      rsvpSubmit.textContent = "SUBMIT RSVP";
     }
+
+  } catch (error) {
+    alert(generalError);
+
+    rsvpMessage.textContent = generalError;
+    rsvpMessage.classList.remove("success");
+    rsvpMessage.classList.add("error");
+
+  } finally {
+    rsvpSubmit.disabled = false;
+    rsvpSubmit.textContent = "SUBMIT RSVP";
+  }
+});
+
+// Send RSVP data to Google Apps Script
+async function postData(data) {
+  const response = await fetch(WEDDING.rsvpEndpoint, {
+    method: "POST",
+    body: JSON.stringify(data)
   });
 
-  // Send RSVP data to Google Apps Script
-  async function postData(data) {
-    const response = await fetch(WEDDING.rsvpEndpoint, {
-      method: "POST",
-      body: JSON.stringify(data)
-    });
-
-    return await response.json();
-  }
+  return await response.json();
+}
 
   function getYouTubeId(url) {
     try {
