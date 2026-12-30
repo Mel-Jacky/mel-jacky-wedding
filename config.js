@@ -92,9 +92,8 @@ And just like the song that started it all, we look forward to growing old toget
   },
 
   gifts: {
-    message: "Your presence and prayers are more than enough. Should you wish to give, a monetary gift will be gratefully appreciated.",
-    details: "Gift details or preferred options will be announced here."
-  },
+  message: "Your presence and prayers are more than enough. Should you wish to give, a monetary gift will be gratefully appreciated."
+},
 
   gallery: [
     "assets/gallery-1.jpg",
