@@ -146,6 +146,7 @@
     </section>
 
    
+
 <section class="rsvp-section section" id="rsvp">
   <div class="section-kicker">KINDLY RESPOND</div>
   <h2>Will you join us?</h2>
@@ -168,8 +169,15 @@
       name="phone"
       type="tel"
       placeholder="09XX XXX XXXX"
+      maxlength="11"
+      inputmode="numeric"
+      pattern="[0-9]{11}"
       required
+      aria-describedby="phoneError"
     >
+    <small id="phoneError" class="phone-error" hidden>
+      Mobile number incomplete.
+    </small>
 
     <label for="attendance">Will you be attending?</label>
     <select id="attendance" name="attending" required>
@@ -212,6 +220,7 @@
   </form>
 </section>
 </main>
+
 
 
   <footer class="footer">
