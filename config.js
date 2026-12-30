@@ -61,10 +61,10 @@ And just like the song that started it all, we look forward to growing old toget
 },
 
 reception: {
-  name: "Chubbz Foodhouse",
-  address: "Zone 2, Betts Street, Libon, Albay",
+  name: "Libon Macapagal Gymnasium",
+  address: "Libon, Albay",
   time: "10:00 AM",
-  mapUrl: ""
+  mapUrl: "https://maps.app.goo.gl/QNbTHEhmt7XKoNsg8"
 },
 
   dressCode: {
