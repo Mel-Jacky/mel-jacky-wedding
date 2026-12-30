@@ -1,8 +1,8 @@
 
 /*
-  MEL & JACKY – WEDDING WEBSITE CONFIGURATION
+  MEL & JACKY — WEDDING WEBSITE CONFIGURATION
+  Luxury Ash Blue Wedding Motif
   Wedding Date: May 18, 2027
-  Wedding Motif: Ash Blue, Ivory and Champagne
 */
 
 const WEDDING = {
@@ -11,11 +11,30 @@ const WEDDING = {
     firstNameTwo: "Jacky"
   },
 
-  date: "2027-05-18T16:00:00+08:00",
+  date: "2027-05-18T08:30:00+08:00",
   displayDate: "MAY 18, 2027",
 
- story: {
-  text: `OUR LOVE STORY
+  hashtag: "#alovethatMELtsforJACKY",
+
+  parents: {
+    groom: {
+      title: "PARENTS OF THE GROOM",
+      names: [
+        "Pedro L. Lolo",
+        "Emerlina L. Lolo †"
+      ]
+    },
+    bride: {
+      title: "PARENTS OF THE BRIDE",
+      names: [
+        "Jose I. Sevilla",
+        "Lolita E. Sevilla"
+      ]
+    }
+  },
+
+  story: {
+    text: `OUR LOVE STORY
 
 It all began in 2019 at BU Graduate School, where we met as classmates taking up MA in Reading. Fate made us reporting partners, but when the task ended, so did our conversations—or so we thought.
 
@@ -50,22 +69,22 @@ And now, after all the messages, phone calls, late-night conversations, laughter
 And just like the song that started it all, we look forward to growing old together, hand in hand, for the rest of our lives.
 
 **From classmates to soulmates, from a simple “Psst, Sir?” to a lifetime of “I DO.”**`,
-  image: "assets/couple-story.jpg"
-},
+    image: "assets/couple-story.jpg"
+  },
 
- ceremony: {
-  name: "St. James, The Greater Parish Church",
-  address: "Zone III (Poblacion), Libon, Albay",
-  time: "8:30 AM",
-  mapUrl: "https://maps.app.goo.gl/LYwsHMkPh5QYyf558"
-},
+  ceremony: {
+    name: "St. James, The Greater Parish Church",
+    address: "Zone III (Poblacion), Libon, Albay",
+    time: "8:30 AM",
+    mapUrl: "https://maps.app.goo.gl/LYwsHMkPh5QYyf558"
+  },
 
-reception: {
-  name: "Libon Macapagal Gymnasium",
-  address: "Libon, Albay",
-  time: "10:00 AM",
-  mapUrl: "https://maps.app.goo.gl/QNbTHEhmt7XKoNsg8"
-},
+  reception: {
+    name: "Libon Macapagal Gymnasium",
+    address: "Libon, Albay",
+    time: "10:00 AM",
+    mapUrl: "https://maps.app.goo.gl/QNbTHEhmt7XKoNsg8"
+  },
 
   dressCode: {
     title: "Formal / Semi-formal",
@@ -78,131 +97,72 @@ reception: {
   },
 
   gallery: [
-  "assets/gallery-1.jpg",
-  "assets/gallery-2.jpg",
-  "assets/gallery-3.jpg"
-],
+    "assets/gallery-1.jpg",
+    "assets/gallery-2.jpg",
+    "assets/gallery-3.jpg"
+  ],
 
   youtubeUrl: "",
 
- musicFile: "assets/grow-old-with-you.mp3",
+  musicFile: "assets/grow-old-with-you.mp3",
 
- rsvpEndpoint: "https://script.google.com/macros/s/AKfycbzeIQPqvylQko4i44ods8Prul2gB6K0U0CdTHE2IgOfJeHaO3gpfNXAt_rzE9eKR547/exec",
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbzeIQPqvylQko4i44ods8Prul2gB6K0U0CdTHE2IgOfJeHaO3gpfNXAt_rzE9eKR547/exec",
 
-  
-
-entourage: [
-  {
-    title: "PRINCIPAL SPONSORS",
-    names: [
-      "Noel L. Agnote &\nMarcia Corazon P. Rico",
-      "John Mark L. Del Ayre &\nRose Ann M. Navarro",
-      "Edgardo M. Navia &\nWilma M. Navia",
-      "Alden Amata &\nMaricel L. Llamazares",
-      "Edgardo Maghinang Sr. &\nBerna Vernardez",
-      "Rolando Lor &\nCarolee Labra",
-      "Esfidito S. Tumbado &\nMary Joy Roaring"
-    ]
-  },
-  {
-    title: "MAID OF HONOR & BEST MAN",
-    names: [
-      "Maid of Honor\nRovelyn B. Siaron",
-      "Best Man\nJomar B. Mantes"
-    ]
-  },
-  {
-    title: "SECONDARY SPONSORS",
-    names: [
-      "Candle Sponsors\nRico M. Lolo &\nMary Joy S. Peña",
-      "Veil Sponsors\nJeffrey L. Mallete &\nChristine A. Notario",
-      "Cord Sponsors\nMarvin L. Lolo &\nRose B. Sandrino",
-      "Ribbon Sponsors\nJustine L. Mantes &\nMylene B. Sasota"
-    ]
-  },
-  {
-    title: "GROOMSMEN & BRIDESMAIDS",
-    names: [
-      "Fernando Sevilla &\nSophia M. Chavez",
-      "Jake M. Ferrer &\nAyesha Sevilla",
-      "Reggie M. Campos &\nAngel Lyka G. Mortera"
-    ]
-  },
-  {
-    title: "RING, COIN & BIBLE BEARERS",
-    names: [
-      "Ring Bearer\nAngelica L. Lolo",
-      "Coin Bearer\nAaron Sevilla",
-      "Bible Bearers\nAndrew and Andrei Lolo"
-    ]
-  },
-  {
-    title: "FLOWER GIRLS",
-    names: [
-      "Alora Faith B. Bobis",
-      "Pia Ampere M. Bañares",
-      "Shine Angel Lolo",
-      "Thalia P. Cleofe",
-      "Saman S. Shahid",
-      "Princess Athena S. Abila"
-    ]
-  }
-],
-entourage: [
-  {
-    title: "PRINCIPAL SPONSORS",
-    names: [
-      "Noel L. Agnote &\nMarcia Corazon P. Rico",
-      "John Mark L. Del Ayre &\nRose Ann M. Navarro",
-      "Edgardo M. Navia &\nWilma M. Navia",
-      "Alden Amata &\nMaricel L. Llamazares",
-      "Edgardo Maghinang Sr. &\nBerna Vernardez",
-      "Rolando Lor &\nCarolee Labra",
-      "Esfidito S. Tumbado &\nMary Joy Roaring"
-    ]
-  },
-  {
-    title: "MAID OF HONOR & BEST MAN",
-    names: [
-      "Maid of Honor\nRovelyn B. Siaron",
-      "Best Man\nJomar B. Mantes"
-    ]
-  },
-  {
-    title: "SECONDARY SPONSORS",
-    names: [
-      "Candle Sponsors\nRico M. Lolo &\nMary Joy S. Peña",
-      "Veil Sponsors\nJeffrey L. Mallete &\nChristine A. Notario",
-      "Cord Sponsors\nMarvin L. Lolo &\nRose B. Sandrino",
-      "Ribbon Sponsors\nJustine L. Mantes &\nMylene B. Sasota"
-    ]
-  },
-  {
-    title: "GROOMSMEN & BRIDESMAIDS",
-    names: [
-      "Fernando Sevilla &\nSophia M. Chavez",
-      "Jake M. Ferrer &\nAyesha Sevilla",
-      "Reggie M. Campos &\nAngel Lyka G. Mortera"
-    ]
-  },
-  {
-    title: "RING, COIN & BIBLE BEARERS",
-    names: [
-      "Ring Bearer\nAngelica L. Lolo",
-      "Coin Bearer\nAaron Sevilla",
-      "Bible Bearers\nAndrew and Andrei Lolo"
-    ]
-  },
-  {
-    title: "FLOWER GIRLS",
-    names: [
-      "Alora Faith B. Bobis",
-      "Pia Ampere M. Bañares",
-      "Shine Angel Lolo",
-      "Thalia P. Cleofe",
-      "Saman S. Shahid",
-      "Princess Athena S. Abila"
-   ]
-  }
-],
+  entourage: [
+    {
+      title: "PRINCIPAL SPONSORS",
+      names: [
+        "Noel L. Agnote &\nMarcia Corazon P. Rico",
+        "John Mark L. Del Ayre &\nYolanda A. Lucañas",
+        "Edgardo M. Navia &\nWilma M. Navia",
+        "Alden Amata &\nMaricel L. Llamazares",
+        "Edgardo Maghinang Sr. &\nBerna Vernardez",
+        "Rolando Lor &\nCarolee Labra",
+        "Esfidito S. Tumbado &\nMary Joy Roaring"
+      ]
+    },
+    {
+      title: "MAID OF HONOR & BEST MAN",
+      names: [
+        "Maid of Honor\nRovelyn B. Siaron",
+        "Best Man\nJomar B. Mantes"
+      ]
+    },
+    {
+      title: "SECONDARY SPONSORS",
+      names: [
+        "Candle Sponsors\nRico M. Lolo &\nMary Joy S. Peña",
+        "Veil Sponsors\nJeffrey L. Mallete &\nMa.Christine A. Notario",
+        "Cord Sponsors\nMarvin L. Lolo &\nRose B. Sandrino",
+        "Ribbon Sponsors\nJustine L. Mantes &\nMylene B. Sasota"
+      ]
+    },
+    {
+      title: "GROOMSMEN & BRIDESMAIDS",
+      names: [
+        "Fernando Sevilla &\nSophia M. Chavez",
+        "Jake M. Ferrer &\nAyesha Sevilla",
+        "Reggie M. Campos &\nAngel Lyka G. Mortera"
+      ]
+    },
+    {
+      title: "RING, COIN & BIBLE BEARERS",
+      names: [
+        "Ring Bearer\nAngelica L. Lolo",
+        "Coin Bearer\nAaron Sevilla",
+        "Bible Bearers\nAndrew and Andrei Lolo"
+      ]
+    },
+    {
+      title: "FLOWER GIRLS",
+      names: [
+        "Alora Faith B. Bobis",
+        "Pia Ampere M. Bañares",
+        "Shine Angel Lolo",
+        "Thalia P. Cleofe",
+        "Saman S. Shahid",
+        "Princess Athena S. Abila"
+      ]
+    }
+  ]
 };
