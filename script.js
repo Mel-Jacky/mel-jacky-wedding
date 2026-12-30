@@ -236,6 +236,7 @@ function initializeWeddingYouTubePlayer() {
  
  // RSVP: Simple guest confirmation without invitation codes
 
+
 const attendance = $("attendance");
 const guestCount = $("guestCount");
 const guestCountWrap = $("guestCountWrap");
@@ -260,8 +261,7 @@ rsvpForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   if (!WEDDING.rsvpEndpoint) {
-    rsvpMessage.textContent =
-      "RSVP is not connected yet. The couple will activate this form before sharing the invitation.";
+    alert("Sorry, we could not submit your response. Please check your name or mobile number.");
     return;
   }
 
@@ -297,55 +297,41 @@ rsvpForm.addEventListener("submit", async (event) => {
   try {
     const result = await postData(payload);
 
-if (result.ok) {
-  rsvpMessage.textContent = result.message ||
-    "Thank you! See you in our wedding.";
-
-  rsvpMessage.classList.remove("error");
-  rsvpMessage.classList.add("success");
-
-  alert("RSVP SUCCESSFUL!\n\n" + rsvpMessage.textContent);
-
-  rsvpForm.reset();
-  guestCountWrap.classList.add("hidden");
-  guestCount.required = false;
-
-} else {
-  rsvpMessage.textContent = result.message ||
-    "Sorry, we could not submit your response. Please check your name or mobile number.";
-
-  rsvpMessage.classList.remove("success");
-  rsvpMessage.classList.add("error");
-
-  alert("RSVP NOT UPDATED\n\n" + rsvpMessage.textContent);
-}
-
-   rsvpMessage.textContent = result.message ||
-  (result.ok
-    ? "Thank you! See you in our wedding."
-    : "Sorry, we could not submit your response. Please check your name or mobile number.");
-
-rsvpMessage.classList.remove("error", "success");
-rsvpMessage.classList.add(result.ok ? "success" : "error");
-
-if (result.ok) {
-  rsvpForm.reset();
-  guestCountWrap.classList.add("hidden");
-  guestCount.required = false;
-}
-      (result.ok
-        ? "Thank you! See you in our wedding."
-        : "Sorry, we could not submit your response. Please check your name or mobile number.");
-
     if (result.ok) {
+      alert("Thank you! See you in our wedding.");
+
+      rsvpMessage.textContent = "Thank you! See you in our wedding.";
+      rsvpMessage.classList.remove("error");
+      rsvpMessage.classList.add("success");
+
       rsvpForm.reset();
       guestCountWrap.classList.add("hidden");
       guestCount.required = false;
+
+    } else if (
+      result.message &&
+      result.message.includes("This guest name is already registered")
+    ) {
+      alert("Sorry, this guest name is already registered with another mobile number. Please use the same number you used for your previous RSVP.");
+
+      rsvpMessage.textContent = "Your RSVP could not be submitted.";
+      rsvpMessage.classList.remove("success");
+      rsvpMessage.classList.add("error");
+
+    } else {
+      alert("Sorry, we could not submit your response. Please check your name or mobile number.");
+
+      rsvpMessage.textContent = "Your RSVP could not be submitted.";
+      rsvpMessage.classList.remove("success");
+      rsvpMessage.classList.add("error");
     }
 
   } catch (error) {
-    rsvpMessage.textContent =
-      "There was a connection problem. Please try again later.";
+    alert("Sorry, we could not submit your response. Please check your name or mobile number.");
+
+    rsvpMessage.textContent = "There was a connection problem.";
+    rsvpMessage.classList.remove("success");
+    rsvpMessage.classList.add("error");
 
   } finally {
     rsvpSubmit.disabled = false;
@@ -362,6 +348,7 @@ async function postData(data) {
 
   return await response.json();
 }
+
 
   function getYouTubeId(url) {
     try {
