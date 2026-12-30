@@ -87,7 +87,7 @@ reception: {
 
  musicFile: "assets/grow-old-with-you.mp3",
 
-  rsvpEndpoint: "",
+  https://script.google.com/macros/s/AKfycbzeIQPqvylQko4i44ods8Prul2gB6K0U0CdTHE2IgOfJeHaO3gpfNXAt_rzE9eKR547/exec,
 
   
 
