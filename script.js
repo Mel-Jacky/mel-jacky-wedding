@@ -297,10 +297,33 @@ rsvpForm.addEventListener("submit", async (event) => {
   try {
     const result = await postData(payload);
 
+if (result.ok) {
+  rsvpMessage.textContent = result.message ||
+    "Thank you! See you in our wedding.";
+
+  rsvpMessage.classList.remove("error");
+  rsvpMessage.classList.add("success");
+
+  alert("RSVP SUCCESSFUL!\n\n" + rsvpMessage.textContent);
+
+  rsvpForm.reset();
+  guestCountWrap.classList.add("hidden");
+  guestCount.required = false;
+
+} else {
+  rsvpMessage.textContent = result.message ||
+    "Sorry, we could not submit your response. Please check your name or mobile number.";
+
+  rsvpMessage.classList.remove("success");
+  rsvpMessage.classList.add("error");
+
+  alert("RSVP NOT UPDATED\n\n" + rsvpMessage.textContent);
+}
+
    rsvpMessage.textContent = result.message ||
   (result.ok
-    ? "Thank you! Your RSVP has been received."
-    : " Sorry, we could not submit your response.");
+    ? "Thank you! See you in our wedding."
+    : "Sorry, we could not submit your response. Please check your name or mobile number.");
 
 rsvpMessage.classList.remove("error", "success");
 rsvpMessage.classList.add(result.ok ? "success" : "error");
@@ -311,8 +334,8 @@ if (result.ok) {
   guestCount.required = false;
 }
       (result.ok
-        ? "Thank you! Your RSVP has been received."
-        : "We could not submit your response.");
+        ? "Thank you! See you in our wedding."
+        : "Sorry, we could not submit your response. Please check your name or mobile number.");
 
     if (result.ok) {
       rsvpForm.reset();
