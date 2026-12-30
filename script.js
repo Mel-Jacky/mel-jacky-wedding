@@ -233,77 +233,101 @@ function initializeWeddingYouTubePlayer() {
     }
   });
 }
-  // RSVP: guest count is populated only after the invitation code is validated by backend.
-  let maxGuestsForCode = 0;
-  const attendance = $("attendance");
-  const guestCount = $("guestCount");
-  attendance.addEventListener("change", () => {
-    $("guestCountWrap").classList.toggle("hidden", attendance.value !== "yes");
-  });
-  $("inviteCode").addEventListener("blur", async () => {
-    const code = $("inviteCode").value.trim();
-    if (!code || !WEDDING.rsvpEndpoint) return;
-    $("rsvpMessage").textContent = "Checking invitation code…";
-    try {
-      const result = await postData({ action: "check", code });
-      if (result.ok) {
-        maxGuestsForCode = Number(result.maxGuests) || 1;
-        $("guestLimitHint").textContent = `This invitation allows up to ${maxGuestsForCode} guest(s), including you.`;
-        guestCount.innerHTML = '<option value="">Select number</option>' +
-          Array.from({length: maxGuestsForCode}, (_, i) => `<option value="${i+1}">${i+1}</option>`).join("");
-        $("rsvpMessage").textContent = "Invitation code verified. Please complete your response.";
-      } else {
-        maxGuestsForCode = 0;
-        $("rsvpMessage").textContent = result.message || "We could not verify that invitation code.";
-      }
-    } catch {
-      $("rsvpMessage").textContent = "Unable to check the code right now. Please try again.";
-    }
-  });
+ 
+ // RSVP: Simple guest confirmation without invitation codes
 
-  $("rsvpForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (!WEDDING.rsvpEndpoint) {
-      $("rsvpMessage").textContent = "RSVP is not connected yet. The couple will activate this form before sharing the invitation.";
-      return;
-    }
-    const code = $("inviteCode").value.trim();
-    const payload = {
-      action: "submit",
-      code,
-      guestName: $("guestName").value.trim(),
-      attending: attendance.value,
-      guestCount: attendance.value === "yes" ? Number(guestCount.value) : 0,
-      companions: $("companions").value.trim(),
-      phone: $("phone").value.trim()
-    };
-    if (payload.attending === "yes" && (!maxGuestsForCode || payload.guestCount < 1 || payload.guestCount > maxGuestsForCode)) {
-      $("rsvpMessage").textContent = "Please verify your invitation code and select a valid guest count.";
-      return;
-    }
-    $("rsvpSubmit").disabled = true;
-    $("rsvpSubmit").textContent = "SENDING…";
-    try {
-      const result = await postData(payload);
-      $("rsvpMessage").textContent = result.message || (result.ok ? "Thank you! Your RSVP has been received." : "We could not submit your response.");
-      if (result.ok) $("rsvpForm").reset();
-      maxGuestsForCode = 0;
-      $("guestCountWrap").classList.add("hidden");
-    } catch {
-      $("rsvpMessage").textContent = "There was a connection problem. Please try again later.";
-    } finally {
-      $("rsvpSubmit").disabled = false;
-      $("rsvpSubmit").textContent = "SUBMIT RSVP";
-    }
-  });
+const attendance = $("attendance");
+const guestCount = $("guestCount");
+const guestCountWrap = $("guestCountWrap");
+const rsvpForm = $("rsvpForm");
+const rsvpSubmit = $("rsvpSubmit");
+const rsvpMessage = $("rsvpMessage");
 
-  async function postData(data) {
-    const response = await fetch(WEDDING.rsvpEndpoint, {
-      method: "POST",
-      body: JSON.stringify(data)
-    });
-    return await response.json();
+// Show guest count only when the guest accepts
+attendance.addEventListener("change", () => {
+  const isAttending = attendance.value === "yes";
+
+  guestCountWrap.classList.toggle("hidden", !isAttending);
+  guestCount.required = isAttending;
+
+  if (!isAttending) {
+    guestCount.value = "";
   }
+});
+
+// Submit RSVP
+rsvpForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (!WEDDING.rsvpEndpoint) {
+    rsvpMessage.textContent =
+      "RSVP is not connected yet. The couple will activate this form before sharing the invitation.";
+    return;
+  }
+
+  const payload = {
+    action: "submit",
+    guestName: $("guestName").value.trim(),
+    phone: $("phone").value.trim(),
+    attending: attendance.value,
+    guestCount: attendance.value === "yes"
+      ? Number(guestCount.value)
+      : 0,
+    message: $("message").value.trim()
+  };
+
+  if (!payload.guestName || !payload.phone || !payload.attending) {
+    rsvpMessage.textContent = "Please complete all required fields.";
+    return;
+  }
+
+  if (
+    payload.attending === "yes" &&
+    (!payload.guestCount || payload.guestCount < 1 || payload.guestCount > 5)
+  ) {
+    rsvpMessage.textContent =
+      "Please select the total number of people attending.";
+    return;
+  }
+
+  rsvpSubmit.disabled = true;
+  rsvpSubmit.textContent = "SENDING...";
+  rsvpMessage.textContent = "Submitting your response...";
+
+  try {
+    const result = await postData(payload);
+
+    rsvpMessage.textContent = result.message ||
+      (result.ok
+        ? "Thank you! Your RSVP has been received."
+        : "We could not submit your response.");
+
+    if (result.ok) {
+      rsvpForm.reset();
+      guestCountWrap.classList.add("hidden");
+      guestCount.required = false;
+    }
+
+  } catch (error) {
+    rsvpMessage.textContent =
+      "There was a connection problem. Please try again later.";
+
+  } finally {
+    rsvpSubmit.disabled = false;
+    rsvpSubmit.textContent = "SUBMIT RSVP";
+  }
+});
+
+// Send RSVP data to Google Apps Script
+async function postData(data) {
+  const response = await fetch(WEDDING.rsvpEndpoint, {
+    method: "POST",
+    body: JSON.stringify(data)
+  });
+
+  return await response.json();
+}
+
   function getYouTubeId(url) {
     try {
       const u = new URL(url);
