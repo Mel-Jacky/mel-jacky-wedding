@@ -298,9 +298,9 @@ rsvpForm.addEventListener("submit", async (event) => {
     const result = await postData(payload);
 
     if (result.ok) {
-      alert("Thank you! See you in our wedding.");
+     alert("RSVP updated! See you in our wedding.");
 
-      rsvpMessage.textContent = "Thank you! See you in our wedding.";
+    rsvpMessage.textContent = "RSVP updated! See you in our wedding.";
       rsvpMessage.classList.remove("error");
       rsvpMessage.classList.add("success");
 
