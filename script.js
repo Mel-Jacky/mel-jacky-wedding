@@ -297,7 +297,19 @@ rsvpForm.addEventListener("submit", async (event) => {
   try {
     const result = await postData(payload);
 
-    rsvpMessage.textContent = result.message ||
+   rsvpMessage.textContent = result.message ||
+  (result.ok
+    ? "Thank you! Your RSVP has been received."
+    : " Sorry, we could not submit your response.");
+
+rsvpMessage.classList.remove("error", "success");
+rsvpMessage.classList.add(result.ok ? "success" : "error");
+
+if (result.ok) {
+  rsvpForm.reset();
+  guestCountWrap.classList.add("hidden");
+  guestCount.required = false;
+}
       (result.ok
         ? "Thank you! Your RSVP has been received."
         : "We could not submit your response.");
