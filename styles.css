@@ -95,7 +95,31 @@ nav .nav-rsvp { border: 1px solid var(--ash); padding: 9px 18px; color: var(--as
 .form-hint, .privacy-note { color: var(--muted); font-size: 9px; }
 .solid-button { width: 100%; margin-top: 22px; border: 0; padding: 15px; background: var(--ash-dark); color: white; font: 600 10px var(--sans); letter-spacing: .2em; cursor: pointer; }
 .solid-button:hover { background: var(--ash); }
-.form-message { font-size: 11px; min-height: 20px; }
+.form-message {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  min-height: 20px;
+  padding: 12px 15px;
+  margin-top: 14px;
+  border-radius: 8px;
+  text-align: center;
+  background: #edf2f6;
+  color: #40566a;
+  border: 1px solid #cbd8e2;
+}
+
+.form-message.error {
+  background: #fff0f0;
+  color: #a12d35;
+  border: 1px solid #e6b9bc;
+}
+
+.form-message.success {
+  background: #edf5ef;
+  color: #315d43;
+  border: 1px solid #c5ddca;
+}
 .footer { text-align: center; padding: 50px 20px 35px; background: #e1e8ed; color: var(--ash-dark); }
 .footer-monogram { font-size: 40px; }
 .footer p { font-size: 9px; letter-spacing: .2em; }
